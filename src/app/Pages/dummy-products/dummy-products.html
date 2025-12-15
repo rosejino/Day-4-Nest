@@ -1,0 +1,32 @@
+<div class="container">
+    <header class="page-header">
+        <h1>Exclusive Collection</h1>
+        <p>Discover our premium selection of products</p>
+    </header>
+
+    <div class="product-grid">
+        <div class="product-card" *ngFor="let item of products">
+            <div class="image-wrapper">
+                <img [src]="item.thumbnail" [alt]="item.title" loading="lazy">
+                <span class="category-tag">{{ item.category }}</span>
+            </div>
+            <div class="card-content">
+                <div class="header-row">
+                    <h3 class="product-title" [title]="item.title">{{ item.title }}</h3>
+                    <div class="rating">
+                        <span class="star">★</span>
+                        <span>{{ item.rating }}</span>
+                    </div>
+                </div>
+                <p class="product-description">{{ item.description }}</p>
+                <div class="card-footer">
+                    <div class="price-info">
+                        <span class="price">${{ item.price }}</span>
+                        <span class="discount" *ngIf="item.discountPercentage > 0">-{{ item.discountPercentage }}%</span>
+                    </div>
+                    <button class="add-btn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

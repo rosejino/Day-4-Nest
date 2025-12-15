@@ -1,0 +1,14 @@
+<div class="container">
+  <h2>Our Products</h2>
+  <div class="grid">
+    <div class="card" *ngFor="let item of products">
+      <img [src]="item.thumbnail" alt="Product Image">
+      <div class="info">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.category }}</p>
+        <div class="price">${{ item.price }}</div>
+        <button [routerLink]="['/single-listview', item.id]">View Details</button>
+      </div>
+    </div>
+  </div>
+</div>

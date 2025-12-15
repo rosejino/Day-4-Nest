@@ -1,0 +1,21 @@
+<div class="product-container" *ngIf="singleproduct">
+    <div class="image-section">
+        <img [src]="singleproduct.thumbnail" [alt]="singleproduct.title">
+    </div>
+
+    <div class="details-section">
+        <h1>{{ singleproduct.title }}</h1>
+        <p class="brand">{{ singleproduct.brand }}</p>
+        <p class="price">${{ singleproduct.price }}</p>
+        <p class="description">{{ singleproduct.description }}</p>
+
+        <div class="actions">
+            <button class="add-btn">Add to Cart</button>
+            <a routerLink="/card" class="back-link">Back to Products</a>
+        </div>
+    </div>
+</div>
+
+<div class="loading" *ngIf="!singleproduct">
+    Loading...
+</div>
